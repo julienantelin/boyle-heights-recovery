@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boyle Heights Recovery Updates | City of Los Angeles</title>
+<meta name="description" content="Live recovery updates for Boyle Heights: community resource center, fire management, air and water quality monitoring, street closures, and resident support.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2733;
+    --ink-soft:#4A5A68;
+    --paper:#F4F1EA;
+    --surface:#FFFFFF;
+    --line:#D9D2C2;
+    --accent-active:#B5472A;
+    --accent-active-soft:#F4E3DB;
+    --accent-safe:#4F6B52;
+    --accent-safe-soft:#E5EBE2;
+    --accent-watch:#A2761F;
+    --accent-watch-soft:#F2E9D4;
+    --navy:#16212C;
+    --radius:10px;
+    --max:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Source Serif 4',Georgia,serif;
+    color:var(--ink);
+    margin:0 0 .4em;
+    line-height:1.15;
+  }
+  a{color:var(--accent-active);}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--accent-watch); outline-offset:2px;}
+  .skip-link{
+    position:absolute; left:-999px; top:0; background:var(--ink); color:#fff;
+    padding:10px 16px; z-index:200; border-radius:0 0 6px 0;
+  }
+  .skip-link:focus{left:0;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 24px;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  /* ---------- Utility bar ---------- */
+  .utility-bar{
+    background:var(--navy); color:#cfd8df; font-size:.78rem;
+  }
+  .utility-bar .wrap{
+    display:flex; justify-content:space-between; align-items:center; padding:8px 24px; gap:16px; flex-wrap:wrap;
+  }
+  .utility-bar a{color:#cfd8df; text-decoration:none; margin-left:14px;}
+  .utility-bar a:hover{color:#fff; text-decoration:underline;}
+  .live-pill{
+    display:inline-flex; align-items:center; gap:6px; font-weight:600; letter-spacing:.02em;
+  }
+  .live-dot{
+    width:7px; height:7px; border-radius:50%; background:#E0A23B; box-shadow:0 0 0 0 rgba(224,162,59,.6);
+    animation:pulse 2.2s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(224,162,59,.55);}
+    70%{box-shadow:0 0 0 7px rgba(224,162,59,0);}
+    100%{box-shadow:0 0 0 0 rgba(224,162,59,0);}
+  }
+
+  /* ---------- Header ---------- */
+  header.site-header{
+    background:var(--surface); border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between; padding:18px 24px; gap:20px; flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:14px;}
+  .brand-logos{display:flex; align-items:center; gap:10px;}
+  .logo-chip{
+    width:46px; height:46px; border-radius:50%; background:var(--ink);
+    color:#fff; display:flex; align-items:center; justify-content:center;
+    font-family:'Source Serif 4',serif; font-weight:600; font-size:.85rem;
+  }
+  .logo-chip.cd14{background:var(--accent-active);}
+  .brand-text .eyebrow{
+    text-transform:uppercase; letter-spacing:.1em; font-size:.7rem; color:var(--ink-soft); font-weight:600;
+  }
+  .brand-text strong{font-size:1.05rem;}
+  nav.primary-nav{display:flex; gap:22px; flex-wrap:wrap;}
+  nav.primary-nav a{
+    color:var(--ink); text-decoration:none; font-weight:600; font-size:.92rem;
+    padding:6px 0; border-bottom:2px solid transparent;
+  }
+  nav.primary-nav a:hover{border-bottom-color:var(--accent-active);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      linear-gradient(180deg, rgba(22,33,44,.0) 0%, rgba(22,33,44,.0) 100%),
+      var(--navy);
+    color:#fff; position:relative; overflow:hidden;
+  }
+  .hero::after{
+    content:""; position:absolute; inset:0;
+    background-image:repeating-linear-gradient(115deg, rgba(255,255,255,.035) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative; padding:64px 24px 48px; display:grid; grid-template-columns:1.3fr 1fr; gap:48px; align-items:end;
+  }
+  .status-tag{
+    display:inline-flex; align-items:center; gap:8px; background:rgba(181,71,42,.18);
+    border:1px solid rgba(181,71,42,.55); color:#F2B89C; padding:6px 12px; border-radius:999px;
+    font-size:.76rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; margin-bottom:18px;
+  }
+  .hero h1{
+    color:#fff; font-size:clamp(2.1rem, 4.4vw, 3.2rem); max-width:14ch;
+  }
+  .hero p.lede{
+    color:#C7D0D7; max-width:54ch; font-size:1.05rem; margin:14px 0 0;
+  }
+  .hero-meta{
+    margin-top:24px; display:flex; gap:28px; flex-wrap:wrap; font-size:.85rem; color:#9FB0BD;
+  }
+  .hero-meta strong{color:#fff; display:block; font-family:'JetBrains Mono',monospace; font-size:1rem;}
+  .hero-card{
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); border-radius:var(--radius);
+    padding:22px; backdrop-filter:blur(2px);
+  }
+  .hero-card .count{
+    font-family:'JetBrains Mono',monospace; font-size:2.6rem; font-weight:700; color:#fff; line-height:1;
+  }
+  .hero-card .count-label{color:#C7D0D7; font-size:.85rem; margin-top:6px;}
+  .hero-card .count-note{color:#8FA0AD; font-size:.78rem; margin-top:10px; font-style:italic;}
+  .hero-card hr{border:none; border-top:1px solid rgba(255,255,255,.15); margin:16px 0;}
+  .hero-card .eo-link{display:block; color:#fff; font-weight:600; font-size:.92rem; text-decoration:none;}
+  .hero-card .eo-link:hover{text-decoration:underline;}
+  .hero-card .eo-eyebrow{font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:#F2B89C; font-weight:700; margin-bottom:6px; display:block;}
+
+  @media (max-width:880px){
+    .hero-inner{grid-template-columns:1fr;}
+  }
+
+  /* ---------- Stat trio ---------- */
+  .stat-trio{background:var(--ink); color:#fff;}
+  .stat-trio .wrap{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:0;
+  }
+  .stat-trio .stat{
+    padding:22px 20px; border-left:1px solid rgba(255,255,255,.12); text-align:center;
+  }
+  .stat-trio .stat:first-child{border-left:none;}
+  .stat-trio .num{font-family:'JetBrains Mono',monospace; font-size:1.8rem; font-weight:700;}
+  .stat-trio .label{font-size:.78rem; color:#AEBAC4; text-transform:uppercase; letter-spacing:.06em; margin-top:4px;}
+  @media (max-width:700px){
+    .stat-trio .wrap{grid-template-columns:1fr;}
+    .stat-trio .stat{border-left:none; border-top:1px solid rgba(255,255,255,.12);}
+    .stat-trio .stat:first-child{border-top:none;}
+  }
+
+  /* ---------- Section scaffolding ---------- */
+  section{padding:56px 24px;}
+  .section-head{max-width:760px; margin-bottom:34px;}
+  .eyebrow{
+    text-transform:uppercase; letter-spacing:.1em; font-size:.74rem; font-weight:700; color:var(--accent-active);
+  }
+  .section-head h2{font-size:clamp(1.5rem,2.6vw,2rem); margin-top:8px;}
+  .section-head p{color:var(--ink-soft); margin-top:8px;}
+
+  /* status chip */
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; font-size:.7rem; font-weight:700;
+    text-transform:uppercase; letter-spacing:.05em; padding:4px 10px; border-radius:999px;
+  }
+  .chip::before{content:""; width:6px; height:6px; border-radius:50%;}
+  .chip.active{background:var(--accent-active-soft); color:var(--accent-active);}
+  .chip.active::before{background:var(--accent-active);}
+  .chip.watch{background:var(--accent-watch-soft); color:var(--accent-watch);}
+  .chip.watch::before{background:var(--accent-watch);}
+  .chip.safe{background:var(--accent-safe-soft); color:var(--accent-safe);}
+  .chip.safe::before{background:var(--accent-safe);}
+
+  /* ---------- Quick-info trio (mirrors "Free for All" row) ---------- */
+  .quickgrid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:20px;
+  }
+  .quickcard{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px;
+  }
+  .quickcard h3{font-size:1.05rem; margin-bottom:8px; font-family:'Inter',sans-serif; font-weight:700;}
+  .quickcard p{color:var(--ink-soft); font-size:.92rem; margin:0;}
+  @media (max-width:880px){.quickgrid{grid-template-columns:1fr;}}
+
+  /* ---------- Recovery operations cards ---------- */
+  .opsgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:22px;}
+  .opscard{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:26px;
+  }
+  .opscard .opshead{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;}
+  .opscard h3{font-size:1.15rem; margin:0;}
+  .opscard p{color:var(--ink-soft); font-size:.94rem;}
+  .opscard ul{padding-left:1.1em; color:var(--ink-soft); font-size:.92rem;}
+  .doclinks{list-style:none; padding:0; margin:14px 0 0; display:flex; flex-direction:column; gap:6px;}
+  .doclinks li a{
+    font-size:.86rem; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+  }
+  .doclinks li a:hover{text-decoration:underline;}
+  @media (max-width:880px){.opsgrid{grid-template-columns:1fr;}}
+
+  .full-card{grid-column:1 / -1;}
+
+  /* monitor data table */
+  .datalist{display:grid; grid-template-columns:repeat(3,1fr); gap:8px 18px; font-size:.86rem; color:var(--ink-soft); margin-top:12px;}
+  .datalist span{font-family:'JetBrains Mono',monospace; color:var(--ink);}
+  @media (max-width:700px){.datalist{grid-template-columns:1fr 1fr;}}
+
+  /* ---------- Resource center spotlight ---------- */
+  .spotlight{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px; display:grid; grid-template-columns:1.2fr 1fr; gap:32px;
+  }
+  .spotlight h3{font-size:1.3rem;}
+  .spotlight .addr{
+    background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:18px;
+  }
+  .spotlight .addr .name{font-weight:700; font-family:'Source Serif 4',serif; font-size:1.05rem;}
+  .spotlight .addr .hours{margin-top:10px; font-size:.88rem; color:var(--ink-soft);}
+  .spotlight .addr a.dir{display:inline-block; margin-top:12px; font-weight:700; font-size:.86rem; text-decoration:none;}
+  @media (max-width:880px){.spotlight{grid-template-columns:1fr;}}
+
+  /* ---------- CBO directory ---------- */
+  .cbo-toolbar{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:22px;}
+  .cbo-toolbar button{
+    background:var(--surface); border:1px solid var(--line); border-radius:999px; padding:7px 14px;
+    font-size:.82rem; font-weight:600; color:var(--ink-soft); cursor:pointer; font-family:'Inter',sans-serif;
+  }
+  .cbo-toolbar button.is-active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .cbogrid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:16px;}
+  .cbocard{
+    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:18px;
+  }
+  .cbocard h4{margin:0 0 4px; font-size:.98rem; font-family:'Inter',sans-serif;}
+  .cbocard a.phone{font-size:.86rem; font-weight:600; text-decoration:none;}
+  .cbocard .services{margin-top:8px; font-size:.8rem; color:var(--ink-soft);}
+  .cbocard .tags{display:flex; flex-wrap:wrap; gap:6px; margin-top:10px;}
+  .cbocard .tag{
+    font-size:.68rem; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:2px 8px; color:var(--ink-soft);
+  }
+  .fundnote{
+    margin-top:24px; font-size:.88rem; color:var(--ink-soft); background:var(--accent-safe-soft); border-radius:var(--radius); padding:16px 20px;
+  }
+
+  /* ---------- School relocation table ---------- */
+  table.relocation{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  table.relocation th, table.relocation td{
+    text-align:left; padding:14px 18px; border-bottom:1px solid var(--line); font-size:.9rem;
+  }
+  table.relocation th{
+    background:var(--ink); color:#fff; font-family:'Inter',sans-serif; font-weight:600; font-size:.78rem; text-transform:uppercase; letter-spacing:.05em;
+  }
+  table.relocation tr:last-child td{border-bottom:none;}
+
+  /* ---------- Disclaimer banner ---------- */
+  .disclaimer-banner{
+    background:var(--accent-active-soft); border:1px solid var(--accent-active); border-radius:var(--radius);
+    padding:20px 24px; font-size:.88rem; color:var(--ink);
+  }
+  .disclaimer-banner strong{color:var(--accent-active);}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--navy); color:#C7D0D7;}
+  footer .wrap{padding:48px 24px 28px; display:grid; grid-template-columns:1.4fr 1fr 1fr; gap:40px;}
+  footer h4{color:#fff; font-family:'Inter',sans-serif; font-size:.85rem; text-transform:uppercase; letter-spacing:.07em; margin:0 0 14px;}
+  footer p{font-size:.86rem; line-height:1.6;}
+  footer a{color:#C7D0D7; text-decoration:none; font-size:.86rem;}
+  footer a:hover{color:#fff; text-decoration:underline;}
+  footer ul{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:8px;}
+  .social-row{display:flex; gap:14px; margin-top:10px; flex-wrap:wrap;}
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,.12); padding:18px 24px; display:flex; justify-content:space-between;
+    flex-wrap:wrap; gap:10px; font-size:.78rem; color:#8FA0AD;
+  }
+  .footer-bottom a{color:#8FA0AD; font-size:.78rem;}
+  @media (max-width:880px){footer .wrap{grid-template-columns:1fr; gap:28px;}}
+
+  .visually-hidden{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<div class="utility-bar">
+  <div class="wrap">
+    <span class="live-pill"><span class="live-dot" aria-hidden="true"></span> Active Recovery Operation — Updated 6/29/26</span>
+    <nav aria-label="Utility">
+      <a href="#disclaimer">Disclaimer</a>
+      <a href="tel:213-484-4800">(213) 484-4800</a>
+      <a href="#">Español</a>
+    </nav>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner wrap">
+    <div class="brand">
+      <div class="brand-logos">
+        <div class="logo-chip" aria-hidden="true">LA</div>
+        <div class="logo-chip cd14" aria-hidden="true">14</div>
+      </div>
+      <div class="brand-text">
+        <span class="eyebrow">Emergency Management Department</span>
+        <strong>Boyle Heights Recovery</strong>
+      </div>
+    </div>
+    <nav class="primary-nav" aria-label="Primary">
+      <a href="#resource-center">Resource Center</a>
+      <a href="#operations">Recovery Operations</a>
+      <a href="#support">Resident Support</a>
+      <a href="#schools">School Relocation</a>
+      <a href="#disclaimer">Disclaimer</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <!-- HERO -->
+  <section class="hero" style="padding:0;">
+    <div class="hero-inner wrap">
+      <div>
+        <span class="status-tag">● Active recovery — updated daily</span>
+        <h1>Boyle Heights Recovery Updates</h1>
+        <p class="lede">Coordinated response from the Office of Mayor Karen Bass, Council District 14, and the LA Emergency Management Department — covering debris removal, air and water quality, and resident support.</p>
+        <div class="hero-meta">
+          <div><span>As of</span><strong>6/29/2026</strong></div>
+          <div><span>Community Resource Center</span><strong>10 AM – 5 PM Daily</strong></div>
+          <div><span>Report an odor</span><strong>1-800-CUT-SMOG</strong></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="count">13</div>
+        <div class="count-label">Truckloads of food debris removed to date</div>
+        <div class="count-note">Mix of large and small tub container trucks</div>
+        <hr>
+        <span class="eo-eyebrow">Latest Action</span>
+        <a class="eo-link" href="https://mayor.lacity.gov/news/mayor-bass-issues-emergency-executive-orders-accelerate-remediation-and-recovery-strengthen" target="_blank" rel="noopener">Mayor Bass signs 2 emergency executive orders to accelerate remediation and recovery →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT TRIO -->
+  <div class="stat-trio">
+    <div class="wrap">
+      <div class="stat"><div class="num">13</div><div class="label">Truckloads Removed</div></div>
+      <div class="stat"><div class="num">2</div><div class="label">Active PM2.5 Monitors</div></div>
+      <div class="stat"><div class="num">$1.5M+</div><div class="label">Granted to 20+ Partners</div></div>
+    </div>
+  </div>
+
+  <!-- QUICK INFO -->
+  <section aria-labelledby="quick-info">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">At a Glance</span>
+        <h2 id="quick-info">What Residents Need to Know Right Now</h2>
+      </div>
+      <div class="quickgrid">
+        <div class="quickcard">
+          <h3>Air Quality Monitoring</h3>
+          <p>Live data feeds into South Coast AQMD's air quality map at <a href="http://www.aqmd.gov" target="_blank" rel="noopener">AQMD.gov</a> or the free SCAQMD mobile app.</p>
+        </div>
+        <div class="quickcard">
+          <h3>Community Resource Center</h3>
+          <p>Lou Costello Jr. Recreation Center, 3141 E. Olympic Blvd. Open 10 AM–5 PM daily (10 AM–2 PM on July 4).</p>
+        </div>
+        <div class="quickcard">
+          <h3>Odor Mitigation</h3>
+          <p>Report odors, smoke, or air quality issues to South Coast AQMD at <a href="tel:18002887664">1-800-CUT-SMOG</a> (1-800-288-7664).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESOURCE CENTER SPOTLIGHT -->
+  <section id="resource-center" style="background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Community Resource Center</span>
+        <h2>One Place for Air Purifiers, Food, and Recovery Resources</h2>
+        <p>This center serves as a centralized location where residents and businesses of Boyle Heights and nearby communities can obtain air purifiers, food kits, financial assistance, job transition help, health services, and access to City and County recovery programs.</p>
+      </div>
+      <div class="spotlight">
+        <div>
+          <h3>Need help with a recovery service?</h3>
+          <p style="color:var(--ink-soft); font-size:.94rem;">The City shelter at Pecan Recreation Center (145 S Pecan Street, 90033) has returned to regular operations. Residents are welcome to use the center during the day for refuge and to connect with resources — pets are welcome. For full assistance, residents are encouraged to visit the Community Resource Center.</p>
+        </div>
+        <div class="addr">
+          <div class="name">Lou Costello Jr. Recreation Center</div>
+          <div>3141 E. Olympic Blvd., Los Angeles, 90023</div>
+          <div class="hours">Hours: 10:00 AM – 5:00 PM daily*<br><em>*Hours on July 4 are 10:00 AM – 2:00 PM</em></div>
+          <a class="dir" href="https://maps.app.goo.gl/517PWswoZGqF2S8A8" target="_blank" rel="noopener">Get Directions →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOVERY OPERATIONS -->
+  <section id="operations">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Recovery Operations</span>
+        <h2>Status Across Every Workstream</h2>
+        <p>LAFD, LA Sanitation, LADWP, South Coast AQMD, and contracted partners are coordinating across fire suppression, odor control, pest management, and water testing.</p>
+      </div>
+
+      <div class="opsgrid">
+
+        <div class="opscard">
+          <div class="opshead"><h3>Fire Management</h3><span class="chip active">Active</span></div>
+          <p>LAFD is executing its Incident Action Plan, including 24-hour "firewatch" crews on rotating deployment who will engage in suppression if flare-ups occur. The property owner's private fire company continues water cannon operations on smoldering areas inside the building. LAFD's Certified Unified Program Agency remains engaged to oversee hazardous waste removal, including lithium-ion batteries.</p>
+          <ul class="doclinks">
+            <li><a href="https://drive.google.com/file/d/1vXO72aZO7Xli2QV2gWKL-dm_Pw2iYBoQ/view?usp=sharing" target="_blank" rel="noopener">How to Clean Up Smoke and Soot (PDF, English) ↗</a></li>
+            <li><a href="https://drive.google.com/file/d/14CUWbU1oPVadiK4yOJDZLCJAM6r51eRS/view?usp=sharing" target="_blank" rel="noopener">Cómo limpiar el humo y el hollín (PDF, Español) ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="opscard">
+          <div class="opshead"><h3>Odor Mitigation</h3><span class="chip active">Active</span></div>
+          <p>Lineage is testing chlorine dioxide as a deodorizer applied to food debris as it's removed and wrapped in a water vapor barrier, with misters deodorizing remaining food inside the warehouse. Each truck is deodorized before leaving the site.</p>
+          <p>Report odors, smoke, or air issues to South Coast AQMD: <a href="tel:18002887664">1-800-CUT-SMOG</a>, online, or via the SCAQMD mobile app.</p>
+          <ul class="doclinks">
+            <li><a href="https://drive.google.com/file/d/1ulAELE_pnrdmrHRoTd1cahAkhHo7KP_E/view?usp=sharing" target="_blank" rel="noopener">Environmental Odors: What You Should Know (PDF, English) ↗</a></li>
+            <li><a href="https://drive.google.com/file/d/1vleZKrBnqU6_mKWkPAzbLveLsQixGnye/view?usp=sharing" target="_blank" rel="noopener">Olores ambientales: Lo que debe saber (PDF, Español) ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="opscard">
+          <div class="opshead"><h3>Pest Control</h3><span class="chip active">Active</span></div>
+          <p>Lineage has contracted Orkin and Signal Restoration Services to manage pests inside the warehouse and is developing an ongoing pest management plan. Outside the warehouse, Cats USA — under direction of Mayor Bass — has placed traps around the building perimeter and on adjacent residential streets, monitored three times daily.</p>
+        </div>
+
+        <div class="opscard">
+          <div class="opshead"><h3>Air Quality Monitoring</h3><span class="chip watch">Monitoring</span></div>
+          <p>South Coast AQMD is conducting continuous PM2.5 monitoring in real time at Robert Louis Stevenson Middle School and Eastman Avenue Elementary. Lineage has also contracted Onterris for real-time community monitoring, with SCAQMD oversight.</p>
+          <div class="datalist">
+            <span>CO</span><span>%LEL</span><span>NH3</span>
+            <span>NO2</span><span>O2</span><span>PM2.5</span>
+            <span>PM10</span><span>SO2</span><span>VOCs</span>
+          </div>
+          <ul class="doclinks" style="margin-top:14px;">
+            <li><a href="https://www.aqmd.gov/palos" target="_blank" rel="noopener">SCAQMD fire monitoring data & mobile results ↗</a></li>
+            <li><a href="http://publichealth.lacounty.gov/media/wildfire/docs/air-quality-and-health-guidance-what-to-do.pdf" target="_blank" rel="noopener">Air Quality and Health Guidance (PDF, English) ↗</a></li>
+            <li><a href="http://publichealth.lacounty.gov/media/wildfire/docs/air-quality-and-health-guidance-what-to-do-es.pdf" target="_blank" rel="noopener">Guía sobre la Calidad del Aire y la Salud (PDF, Español) ↗</a></li>
+          </ul>
+        </div>
+
+        <div class="opscard">
+          <div class="opshead"><h3>Drinking Water Testing</h3><span class="chip safe">Safe</span></div>
+          <p>LADWP continues to test and monitor water quality multiple times a day in the area. Current testing shows that tap water is safe for the Boyle Heights community.</p>
+        </div>
+
+        <div class="opscard">
+          <div class="opshead"><h3>Stormwater & Groundwater Testing</h3><span class="chip watch">Monitoring</span></div>
+          <p>LA Sanitation's Watershed Protection Division is testing water samples entering the storm drain system near Nokes and Indiana Streets. All site water passes through a City catch basin into the LA County storm drain, which outfalls near Downey Road and Bandini Boulevard.</p>
+          <p style="font-size:.86rem;">Tested for: Antimony, Arsenic, Barium, Beryllium, Cadmium, Chromium, Cobalt, Copper, Lead, Mercury, Molybdenum, Nickel, Selenium, Silver, Thallium, Vanadium, Zinc.</p>
+        </div>
+
+        <div class="opscard full-card">
+          <div class="opshead"><h3>Street Closures & Transit</h3><span class="chip active">Active</span></div>
+          <p>Indiana Street between Union Pacific and Noakes remains closed to accommodate trucks and heavy equipment. LADOT has added two extra buses to the Boyle Heights DASH route, offering free service every 10–15 minutes daily until further notice.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- RESIDENT SUPPORT -->
+  <section id="support" style="background:var(--surface); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Resident Support</span>
+        <h2>Community-Based Organizations Providing Direct Help</h2>
+        <p>In partnership with the California Community Foundation, more than $1.5 million has been raised and granted to 20+ community partners offering medical assistance, food assistance, health resources, and direct cash assistance.</p>
+      </div>
+
+      <div class="cbogrid">
+        <div class="cbocard"><h4>Adventist Health White Memorial</h4><a class="phone" href="tel:3232685000">(323) 268-5000</a><div class="services">Medical, food distribution, household supplies, mental health, air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>AltaMed</h4><a class="phone" href="tel:2134138742">(213) 413-8742</a><div class="services">Medical, mental health, air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>Barrio Action Youth & Family Center</h4><a class="phone" href="tel:3232210779">(323) 221-0779</a><div class="services">Direct cash assistance (Angeleno Cards)</div></div>
+        <div class="cbocard"><h4>Centro de Ayuda</h4><a class="phone" href="tel:3235269301">(323) 526-9301</a><div class="services">Direct cash assistance (Angeleno Cards)</div></div>
+        <div class="cbocard"><h4>Clínica Romero</h4><a class="phone" href="tel:2139897700">(213) 989-7700</a><div class="services">Medical, mental health, air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>East LA Community Corporation</h4><a class="phone" href="tel:3232694214">(323) 269-4214</a><div class="services">Air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>East Yard Communities for Environmental Justice</h4><a class="phone" href="mailto:info@eycej.org">info@eycej.org</a><div class="services">Advocacy outreach, direct relief</div></div>
+        <div class="cbocard"><h4>Esperanza Community Housing</h4><a class="phone" href="tel:2137487285">(213) 748-7285</a><div class="services">Household supplies, mental health, air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>HEART (Housing Equity & Advocacy Resource Team)</h4><a class="phone" href="tel:3236434430">(323) 643-4430</a><div class="services">Food, temporary shelter, mental health, financial assistance</div></div>
+        <div class="cbocard"><h4>Inclusive Action for the City</h4><a class="phone" href="tel:3236049765">(323) 604-9765</a><div class="services">Financial assistance</div></div>
+        <div class="cbocard"><h4>211LA</h4><a class="phone" href="tel:211">211</a><div class="services">Food, shelter, household supplies, financial assistance, air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>Inner City Struggle</h4><a class="phone" href="tel:3237807605">(323) 780-7605</a><div class="services">Advocacy outreach, direct relief</div></div>
+        <div class="cbocard"><h4>LAUSD Education Foundation</h4><span class="services">Air purifiers/PPE, financial assistance, household supplies</span></div>
+        <div class="cbocard"><h4>LA Regional Food Bank</h4><a class="phone" href="tel:3232343030">(323) 234-3030</a><div class="services">Food distribution, air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>Mexican American Opportunity Foundation</h4><a class="phone" href="tel:3238901555">(323) 890-1555</a><div class="services">Senior meal services</div></div>
+        <div class="cbocard"><h4>Meztli Projects</h4><span class="services">Air purifiers/PPE, mental health</span></div>
+        <div class="cbocard"><h4>New Economics for Women</h4><a class="phone" href="tel:8186501168">(818) 650-1168</a><div class="services">Direct cash assistance for small business owners</div></div>
+        <div class="cbocard"><h4>Proyecto Pastoral</h4><a class="phone" href="tel:3238810018">(323) 881-0018</a><div class="services">Food, household supplies, financial assistance, air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>St. John's Community Health</h4><a class="phone" href="tel:3235411411">(323) 541-1411</a><div class="services">Medical, mental health, air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>The Salvation Army (SoCal Division)</h4><a class="phone" href="tel:5622643668">(562) 264-3668</a><div class="services">Food, household supplies, financial assistance, air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>Via Care Community Health Center</h4><a class="phone" href="tel:3232689191">(323) 268-9191</a><div class="services">Medical, mental health, air purifiers/PPE</div></div>
+        <div class="cbocard"><h4>YMCA of Metropolitan LA</h4><span class="services">Food, household supplies, mental health, air purifiers/PPE, financial assistance</span></div>
+      </div>
+
+      <div class="fundnote">Have questions about a specific organization's services? Each organization links to its own contact page — reach out directly for eligibility and intake details.</div>
+    </div>
+  </section>
+
+  <!-- SCHOOL RELOCATION -->
+  <section id="schools">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">LAUSD Region East</span>
+        <h2>Temporary School Relocations</h2>
+        <p>Out of an abundance of caution, the following schools are relocated to alternate sites through July 2, 2026.</p>
+      </div>
+      <table class="relocation">
+        <thead>
+          <tr><th>School</th><th>Relocation Site</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Christopher Dena Elementary School</td><td>Sunrise Elementary — 2821 E. 7th St., Los Angeles, 90023</td></tr>
+          <tr><td>Dacotah Early Education Center</td><td>Sunrise Elementary — 2821 E. 7th St., Los Angeles, 90023</td></tr>
+          <tr><td>Eastman Avenue Early Education Center</td><td>Humphreys Avenue Elementary — 500 S. Humphreys Ave., Los Angeles, 90022</td></tr>
+          <tr><td>Robert Louis Stevenson Middle School</td><td>Belvedere Middle School — 312 N. Record Ave., Los Angeles, 90063</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DISCLAIMER -->
+  <section id="disclaimer">
+    <div class="wrap">
+      <div class="disclaimer-banner">
+        <strong>Active emergency.</strong> Information here is general, may change without notice, and is not a guarantee. Cost and timeline figures are preliminary estimates. References to companies or contractors are not endorsements. For health and safety decisions, follow official agency guidance. In an emergency, call 9-1-1. <a href="https://emergency.lacity.gov/BoyleHeightsRecovery/BoyleHeightsRecovery-disclaimer" target="_blank" rel="noopener">Read full disclaimer →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>Emergency Management Department</h4>
+      <p>500 E. Temple St.<br>Los Angeles, CA 90012<br><a href="tel:2134844800">(213) 484-4800</a><br><a href="mailto:emdcommunications@lacity.org">emdcommunications@lacity.org</a></p>
+      <div class="social-row" aria-label="Follow Ready LA on social media">
+        <a href="https://x.com/ReadyLA" target="_blank" rel="noopener">X</a>
+        <a href="https://www.facebook.com/ReadyLA" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.instagram.com/ReadyLA" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://threads.net/@ReadyLA" target="_blank" rel="noopener">Threads</a>
+        <a href="https://www.youtube.com/@readylaemd" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <div>
+      <h4>Ready Your LA Neighborhood</h4>
+      <p>The City's program to help families and neighborhoods prepare for disasters. Visit <a href="https://ready.lacity.gov" target="_blank" rel="noopener">Ready.LACity.gov</a> for more.</p>
+    </div>
+    <div>
+      <h4>Accommodation Information</h4>
+      <p>Disability-related accommodations and free language assistance are available. Call <a href="tel:2134844800">(213) 484-4800</a>, dial 711 for CA Relay, or email <a href="mailto:emd.dafn@lacity.org">emd.dafn@lacity.org</a>.</p>
+    </div>
+  </div>
+  <div class="footer-bottom wrap">
+    <span>© 2026 City of Los Angeles. All rights reserved.</span>
+    <span>
+      <a href="https://disclaimer.lacity.gov/disclaimer.htm" target="_blank" rel="noopener">Disclaimer</a> ·
+      <a href="https://disclaimer.lacity.gov/privacy.htm" target="_blank" rel="noopener">Privacy Policy</a> ·
+      <a href="https://disclaimer.lacity.gov/accessibility.htm" target="_blank" rel="noopener">Accessibility Statement</a>
+    </span>
+  </div>
+</footer>
+
+</body>
+</html>
